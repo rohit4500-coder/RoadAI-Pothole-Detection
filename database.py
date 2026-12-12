@@ -2,9 +2,36 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 import uuid
+from datetime import datetime, timedelta
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "roadai.db"
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "roadai.db"
+
+
+# YAHAN SE PASTE KARO
+def cleanup_old_data():
+
+    cutoff_time = (datetime.now() - timedelta(hours=24)).strftime(
+        "%Y-%m-%d %H:%M:%S"
+    )
+
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM detections WHERE created_at < ?",
+        (cutoff_time,)
+    )
+
+    cursor.execute(
+        "DELETE FROM live_sessions WHERE started_at < ?",
+        (cutoff_time,)
+    )
+
+    conn.commit()
+    conn.close()
 
 
 # Create database and table
