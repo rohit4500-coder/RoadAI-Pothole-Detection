@@ -6,10 +6,15 @@ import uuid
 import cv2
 import numpy as np
 from flask import Response
-from database import init_db, save_detection, get_stats, get_recent_detections, start_live_session, end_live_session, get_live_session_history
+from database import init_db, save_detection, get_stats, get_recent_detections, start_live_session, end_live_session, get_live_session_history, cleanup_old_data
+
 
 app = Flask(__name__)
 init_db()
+
+@app.before_request
+def automatic_database_cleanup():
+    cleanup_old_data()
 
 # ==============================
 # PROJECT CONFIGURATION
