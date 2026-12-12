@@ -715,3 +715,39 @@ td { color: #dce6f7; }
     .stat-card { gap: 10px; }
     .stat-icon { width: 42px; height: 42px; }
 }
+
+/* CAMERA FULLSCREEN */
+
+.camera-preview:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    background: #000;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+.camera-preview:fullscreen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.camera-fullscreen-fallback {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: 99999 !important;
+    background: #000 !important;
+    border-radius: 0 !important;
+}
+
+.camera-fullscreen-fallback img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
