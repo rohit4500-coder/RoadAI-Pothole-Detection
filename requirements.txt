@@ -1,0 +1,6 @@
+Flask>=3.0,<4.0
+gunicorn>=22.0,<24.0
+ultralytics==8.4.230
+opencv-python-headless>=4.10
+numpy
+PyYAML
