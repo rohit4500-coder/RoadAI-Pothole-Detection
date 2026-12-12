@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: roadai-pothole-detection
-    runtime: python
-    plan: starter
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: gunicorn app:app --workers 1 --threads 2 --timeout 180
-    healthCheckPath: /
