@@ -212,19 +212,23 @@ let isLive = false;
 let currentSessionId = null;
 let sessionPotholeCount = 0;
 
+let currentFacingMode = "environment";
+
+const flipCameraBtn = document.getElementById("flip-camera-btn");
+const fullscreenCameraBtn = document.getElementById("fullscreen-camera-btn");
+
+const cameraPreview = document.querySelector(".camera-preview");
+
 // START CAMERA
 
-startCameraBtn.addEventListener("click", async function () {
-
-    try {
-
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-                width: 640,
-                height: 480
-            },
-            audio: false
-        });
+cameraStream = await navigator.mediaDevices.getUserMedia({
+    video: {
+        facingMode: { ideal: currentFacingMode },
+        width: { ideal: 640 },
+        height: { ideal: 480 }
+    },
+    audio: false
+});
 
         liveVideo.srcObject = cameraStream;
 
@@ -432,6 +436,86 @@ stopCameraBtn.addEventListener("click", async function () {
     stopCameraBtn.disabled = true;
 
     liveStatus.innerText = "Camera is offline";
+
+});
+
+// FLIP CAMERA
+
+flipCameraBtn.addEventListener("click", async function () {
+
+    currentFacingMode =
+        currentFacingMode === "environment"
+            ? "user"
+            : "environment";
+
+    if (!isLive) {
+        liveStatus.innerText =
+            currentFacingMode === "environment"
+                ? "Back Camera Selected"
+                : "Front Camera Selected";
+        return;
+    }
+
+    try {
+
+        cameraStream.getTracks().forEach(track => track.stop());
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: { ideal: currentFacingMode },
+                width: { ideal: 640 },
+                height: { ideal: 480 }
+            },
+            audio: false
+        });
+
+        liveVideo.srcObject = cameraStream;
+
+        await liveVideo.play();
+
+        liveStatus.innerText =
+            currentFacingMode === "environment"
+                ? "Back Camera Active"
+                : "Front Camera Active";
+
+    } catch (error) {
+
+        liveStatus.innerText = "Camera Switch Failed: " + error.message;
+
+    }
+
+});
+// FULLSCREEN CAMERA
+
+fullscreenCameraBtn.addEventListener("click", async function () {
+
+    if (!document.fullscreenElement) {
+
+        try {
+
+            await cameraPreview.requestFullscreen();
+
+        } catch (error) {
+
+            cameraPreview.classList.add("camera-fullscreen-fallback");
+
+        }
+
+    } else {
+
+        await document.exitFullscreen();
+
+    }
+
+});
+
+document.addEventListener("fullscreenchange", function () {
+
+    if (!document.fullscreenElement) {
+
+        cameraPreview.classList.remove("camera-fullscreen-fallback");
+
+    }
 
 });
 
