@@ -5,220 +5,332 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart Pothole Detection | AI Dashboard</title>
+    <title>RoadAI | AI Road Intelligence Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 
 <body>
 
 <div class="dashboard">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="road-sidebar">
 
         <div class="logo">
-            <i class="fa-solid fa-road"></i>
+            <div class="logo-icon">
+                <i class="fa-solid fa-road"></i>
+            </div>
             <span>Road<span class="highlight">AI</span></span>
         </div>
 
-        <div class="menu-title">MAIN MENU</div>
+        <div class="menu-title">WORKSPACE</div>
 
-        <nav>
+        <nav class="sidebar-nav">
+
             <a href="#dashboard" class="nav-link active">
                 <i class="fa-solid fa-house"></i>
-                Dashboard
+                <span>Overview</span>
             </a>
 
             <a href="#image-section" class="nav-link">
-                <i class="fa-solid fa-image"></i>
-                Image Detection
+                <i class="fa-regular fa-image"></i>
+                <span>Image Detection</span>
             </a>
 
             <a href="#video-section" class="nav-link">
                 <i class="fa-solid fa-video"></i>
-                Video Detection
+                <span>Video Detection</span>
             </a>
 
             <a href="#live-section" class="nav-link">
                 <i class="fa-solid fa-camera"></i>
-                Live Detection
+                <span>Live Detection</span>
             </a>
+
         </nav>
 
         <div class="menu-title">SYSTEM</div>
 
-        <nav>
+        <nav class="sidebar-nav">
+
             <a href="#statistics" class="nav-link">
                 <i class="fa-solid fa-chart-line"></i>
-                Statistics
+                <span>Statistics</span>
             </a>
 
             <a href="#settings" class="nav-link">
                 <i class="fa-solid fa-gear"></i>
-                Settings
+                <span>Settings</span>
             </a>
+
         </nav>
 
         <div class="sidebar-bottom">
+
             <div class="system-status">
-                <span class="status-dot"></span>
-                AI Model Online
+
+                <div class="system-status-heading">
+                    <span class="status-dot"></span>
+                    AI Model Online
+                </div>
+
                 <small>YOLO Detection Engine</small>
+
+                <div class="health-progress">
+                    <span></span>
+                </div>
+
+                <div class="health-label">
+                    <span>System Health</span>
+                    <strong>98%</strong>
+                </div>
+
             </div>
+
         </div>
 
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- MAIN CONTENT -->
+
+    <!-- ================= MAIN CONTENT ================= -->
+
     <main class="main-content">
 
         <!-- HEADER -->
+
         <header class="topbar">
 
-            <div>
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="road-sidebar"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-heading">
                 <h2>Dashboard</h2>
-                <p>Welcome to Smart Pothole Detection System</p>
+                <p>Road intelligence command center</p>
             </div>
 
             <div class="profile">
+
                 <div class="notification">
                     <i class="fa-regular fa-bell"></i>
                 </div>
 
-                <div class="avatar">R</div>
+                <div class="avatar">RR</div>
 
-                <div>
+                <div class="profile-info">
                     <h4>Admin</h4>
-                    <small>AI Administrator</small>
+                    <small>AI Detector</small>
                 </div>
+
             </div>
 
         </header>
 
 
-        <!-- WELCOME SECTION -->
+        <!-- ================= HERO SECTION ================= -->
+
         <section class="welcome" id="dashboard">
 
-            <div>
-                <span class="tag">AI POWERED ROAD SAFETY</span>
+            <div class="welcome-content">
 
-                <h1>Smart Pothole Detection</h1>
+                <span class="tag">
+                    <span class="status-dot"></span>
+                    AI-POWERED ROAD SAFETY
+                </span>
+
+                <h1>
+                    Smarter roads start with
+                    <span>better detection.</span>
+                </h1>
 
                 <p>
-                    Detect, monitor and analyze road potholes
-                    using Artificial Intelligence and Computer Vision.
+                    Detect, monitor, and analyze road damage in seconds
+                    with intelligent computer vision.
                 </p>
+
+                <div class="welcome-actions">
+
+                    <a href="#live-section" class="hero-btn">
+                        <i class="fa-solid fa-camera"></i>
+                        Start Detecting
+                    </a>
+
+                    <a href="#statistics" class="hero-link">
+                        View Analytics
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="welcome-icon">
-                <i class="fa-solid fa-brain"></i>
+            <div class="welcome-visual">
+
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
+                <div class="visual-circle circle-three"></div>
+
+                <div class="brain-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <div class="vision-badge">
+                    <span class="status-dot"></span>
+                    Vision Active
+                </div>
+
+                <div class="accuracy-badge">
+                    <i class="fa-solid fa-bullseye"></i>
+                    YOLO Detection
+                </div>
+
             </div>
 
         </section>
 
 
-        <!-- STATISTICS -->
+        <!-- ================= STATISTICS ================= -->
+
         <section class="stats-grid" id="statistics">
 
             <div class="stat-card">
+
                 <div class="stat-icon blue">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-bullseye"></i>
                 </div>
 
-                <div>
+                <div class="stat-info">
                     <p>Total Detections</p>
                     <h2 id="total-detections">0</h2>
-                    <small>Detection counter</small>
+                    <small>Last 24 hour results</small>
                 </div>
+
+                <span class="stat-indicator">●</span>
+
             </div>
 
 
             <div class="stat-card">
+
                 <div class="stat-icon purple">
-                    <i class="fa-solid fa-image"></i>
+                    <i class="fa-regular fa-image"></i>
                 </div>
 
-                <div>
+                <div class="stat-info">
                     <p>Images Analyzed</p>
                     <h2 id="image-count">0</h2>
-                    <small>Image processing</small>
+                    <small>Processed images</small>
                 </div>
+
+                <span class="stat-indicator">●</span>
+
             </div>
 
 
             <div class="stat-card">
+
                 <div class="stat-icon orange">
-                    <i class="fa-solid fa-video"></i>
+                    <i class="fa-solid fa-film"></i>
                 </div>
 
-                <div>
+                <div class="stat-info">
                     <p>Videos Analyzed</p>
                     <h2 id="video-count">0</h2>
-                    <small>Video processing</small>
+                    <small>Processed videos</small>
                 </div>
+
+                <span class="stat-indicator">●</span>
+
             </div>
 
 
             <div class="stat-card">
+
                 <div class="stat-icon green">
-                    <i class="fa-solid fa-microchip"></i>
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
 
-                <div>
-                    <p>AI Model Status</p>
+                <div class="stat-info">
+                    <p>Model Status</p>
                     <h2 class="online">Online</h2>
-                    <small>YOLO Engine Loaded</small>
+                    <small>YOLO engine loaded</small>
                 </div>
+
+                <span class="live-indicator">
+                    <span class="status-dot"></span>
+                    Live
+                </span>
+
             </div>
 
         </section>
 
 
-        <!-- DETECTION SECTION -->
+        <!-- ================= DETECTION CENTER ================= -->
+
         <section class="detection-section">
 
             <div class="section-heading">
+
                 <div>
+                    <span class="section-tag">AI WORKSPACE</span>
                     <h2>Detection Center</h2>
-                    <p>Choose your preferred detection method</p>
+                    <p>Choose a source to begin analyzing road conditions.</p>
                 </div>
 
                 <span class="live-badge">
                     <span class="status-dot"></span>
-                    System Active
+                    All Systems Active
                 </span>
+
             </div>
 
 
             <div class="detection-grid">
 
                 <!-- IMAGE DETECTION -->
-                <div class="detection-card" id="image-section">
 
-                    <div class="card-icon blue">
-                        <i class="fa-solid fa-image"></i>
+                <div class="detection-card image-card" id="image-section">
+
+                    <div class="card-top">
+
+                        <div class="card-icon blue">
+                            <i class="fa-regular fa-image"></i>
+                        </div>
+
+                        <span class="card-number">01</span>
+
                     </div>
 
                     <h3>Image Detection</h3>
 
                     <p>
-                        Upload road images and detect potholes
-                        automatically using our trained YOLO model.
+                        Upload a road image to identify potholes
+                        and surface damage.
                     </p>
 
                     <div class="upload-box">
 
                         <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                        <h4>Upload Image</h4>
+                        <h4>Drop your image here</h4>
 
-                        <p>JPG, JPEG, PNG supported</p>
+                        <p>or click to browse · JPG, JPEG, PNG</p>
 
                         <input type="file"
                                id="image-input"
@@ -227,45 +339,58 @@
 
                         <button class="primary-btn"
                                 onclick="document.getElementById('image-input').click()">
+
+                            <i class="fa-solid fa-folder-open"></i>
                             Choose Image
+
                         </button>
 
                     </div>
 
                     <div id="image-filename" class="file-name"></div>
 
-                    <button id="detect-image-btn" class="primary-btn"
-                     style="display:none; margin-top:15px;">
-                       <i class="fa-solid fa-magnifying-glass"></i>
-                            Detect Potholes
-                     </button>
+                    <button id="detect-image-btn"
+                            class="primary-btn detect-btn"
+                            style="display:none; margin-top:15px;">
 
-<div id="image-result" style="margin-top:20px;"></div>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Detect Potholes
+
+                    </button>
+
+                    <div id="image-result" class="result-area"></div>
 
                 </div>
 
 
                 <!-- VIDEO DETECTION -->
-                <div class="detection-card" id="video-section">
 
-                    <div class="card-icon purple">
-                        <i class="fa-solid fa-film"></i>
+                <div class="detection-card video-card" id="video-section">
+
+                    <div class="card-top">
+
+                        <div class="card-icon purple">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+
+                        <span class="card-number">02</span>
+
                     </div>
 
                     <h3>Video Detection</h3>
 
                     <p>
-                        Upload road videos and analyze every frame
-                        to identify potholes.
+                        Analyze every frame of a road video
+                        for accurate results.
                     </p>
 
                     <div class="upload-box">
 
-                        <i class="fa-solid fa-file-video"></i>
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
 
-                        <h4>Upload Video</h4>
+                        <h4>Drop your video here</h4>
 
-                        <p>MP4, AVI, MOV supported</p>
+                        <p>or click to browse · MP4, AVI, MOV</p>
 
                         <input type="file"
                                id="video-input"
@@ -274,7 +399,10 @@
 
                         <button class="primary-btn purple-btn"
                                 onclick="document.getElementById('video-input').click()">
+
+                            <i class="fa-solid fa-folder-open"></i>
                             Choose Video
+
                         </button>
 
                     </div>
@@ -282,7 +410,7 @@
                     <div id="video-filename" class="file-name"></div>
 
                     <button id="detect-video-btn"
-                            class="primary-btn purple-btn"
+                            class="primary-btn purple-btn detect-btn"
                             style="display:none; margin-top:15px;">
 
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -290,70 +418,121 @@
 
                     </button>
 
-                    <div id="video-result" style="margin-top:20px;"></div>
+                    <div id="video-result" class="result-area"></div>
 
                 </div>
 
 
-                <!-- LIVE DETECTION -->
+                <!-- LIVE CAMERA DETECTION -->
+
                 <div class="detection-card live-card" id="live-section">
 
-                    <div class="card-icon green">
-                        <i class="fa-solid fa-camera"></i>
+                    <div class="card-top">
+
+                        <div class="card-icon green">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+
+                        <span class="card-number">03</span>
+
                     </div>
 
-                    <h3>Live Camera Detection</h3>
+                    <h3>Live Camera</h3>
 
                     <p>
-                        Detect potholes in real-time using your
-                        laptop webcam or connected camera.
+                        Detect road hazards in real time using
+                        a connected camera.
                     </p>
+
+                    <!-- CAMERA PREVIEW -->
 
                     <div class="camera-preview">
 
-                        <video id="live-video" autoplay playsinline muted
-                               style="display:none;"></video>
+                        <video id="live-video"
+                               autoplay
+                               playsinline
+                               muted
+                               style="display:none;">
+                        </video>
 
-                        <canvas id="live-canvas" style="display:none;"></canvas>
+                        <canvas id="live-canvas"
+                                style="display:none;">
+                        </canvas>
 
                         <img id="live-output"
-                             style="width:100%; border-radius:10px; display:none;"
-                             alt="Live Pothole Detection">
+                             alt="Live Pothole Detection"
+                             style="width:100%; height:100%; object-fit:contain; border-radius:10px; display:none;">
 
                         <div id="camera-placeholder">
-                            <i class="fa-solid fa-video"></i>
+
+                            <div class="camera-placeholder-icon">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+
                             <h4>Camera Preview</h4>
-                            <span>Camera not started</span>
+
+                            <span>Camera is currently offline</span>
+
                         </div>
 
                     </div>
 
-                    <p id="live-status" style="margin-top:10px;">
+
+                    <!-- CAMERA STATUS -->
+
+                    <p id="live-status" class="live-status">
+                        <span class="status-dot"></span>
                         Camera is offline
                     </p>
 
-                <div class="camera-buttons">
 
-                    <button class="primary-btn start-btn" id="start-camera-btn">
-                        <i class="fa-solid fa-play"></i>
-                        Start Camera
-                    </button>
+                    <!-- CAMERA BUTTONS -->
 
-                    <button class="stop-btn" id="stop-camera-btn" disabled>
-                        <i class="fa-solid fa-stop"></i>
-                        Stop
-                    </button>
-                    <button class="primary-btn" id="flip-camera-btn">
-                        <i class="fa-solid fa-camera-rotate"></i>
-                        Flip Camera
-                    </button>
-                    
-                    <button class="primary-btn" id="fullscreen-camera-btn">
-                        <i class="fa-solid fa-expand"></i>
-                        Fullscreen
-                    </button>
+                    <div class="camera-buttons">
 
-                </div>
+                        <button class="primary-btn start-btn"
+                                id="start-camera-btn">
+
+                            <i class="fa-solid fa-camera"></i>
+                            Start Camera
+
+                        </button>
+
+                        <button class="stop-btn"
+                                id="stop-camera-btn"
+                                disabled>
+
+                            <i class="fa-solid fa-stop"></i>
+                            Stop
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="camera-extra-buttons">
+
+                        <button class="camera-tool-btn"
+                                id="flip-camera-btn"
+                                type="button"
+                                title="Switch Camera">
+
+                            <i class="fa-solid fa-camera-rotate"></i>
+                            Flip Camera
+
+                        </button>
+
+                        <button class="camera-tool-btn"
+                                id="fullscreen-camera-btn"
+                                type="button"
+                                title="Fullscreen">
+
+                            <i class="fa-solid fa-expand"></i>
+                            Fullscreen
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -362,99 +541,153 @@
         </section>
 
 
-        <!-- BOTTOM SECTION -->
+        <!-- ================= ENGINE AND AUDIO ================= -->
+
         <section class="bottom-grid">
 
-            <div class="info-card">
+            <!-- AI ENGINE -->
 
-                <h3>
-                    <i class="fa-solid fa-shield-halved"></i>
-                    AI Detection Engine
-                </h3>
+            <div class="info-card engine-card">
 
-                <p>
-                    Your custom-trained YOLO model is loaded
-                    and ready for pothole detection.
-                </p>
+                <div class="info-card-heading">
 
-                <div class="info-row">
-                    <span>Model</span>
-                    <strong>YOLO</strong>
+                    <div class="info-heading-icon blue">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <h3>AI Detection Engine</h3>
+                        <p>Model configuration and health</p>
+                    </div>
+
+                    <span class="operational-badge">
+                        <span class="status-dot"></span>
+                        Operational
+                    </span>
+
                 </div>
 
-                <div class="info-row">
-                    <span>Framework</span>
-                    <strong>Ultralytics</strong>
-                </div>
+                <div class="engine-details">
 
-                <div class="info-row">
-                    <span>Backend</span>
-                    <strong>Flask</strong>
+                    <div>
+                        <small>Model</small>
+                        <strong>YOLO</strong>
+                    </div>
+
+                    <div>
+                        <small>Framework</small>
+                        <strong>Ultralytics</strong>
+                    </div>
+
+                    <div>
+                        <small>Backend</small>
+                        <strong>Flask API</strong>
+                    </div>
+
+                    <div>
+                        <small>Detection</small>
+                        <strong>Computer Vision</strong>
+                    </div>
+
                 </div>
 
             </div>
 
 
-            <div class="info-card">
+            <!-- AUDIO ALERT -->
 
-                <h3>
-                    <i class="fa-solid fa-volume-high"></i>
-                    Audio Alert System
-                </h3>
+            <div class="info-card audio-card">
 
-                <p>
-                    Voice warnings will notify users whenever
-                    potholes are detected.
-                </p>
+                <div class="info-card-heading">
 
-                <div class="audio-status">
-                    <span class="status-dot"></span>
-                    <span id="audio-status">Audio System Ready</span>
+                    <div class="info-heading-icon purple">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+
+                    <div>
+                        <h3>Audio Alert System</h3>
+                        <p>Spoken hazard notifications</p>
+                    </div>
+
                 </div>
 
-                <div style="margin-top:20px;">
+                <div class="audio-control">
 
-                    <button id="audio-toggle-btn" class="primary-btn">
-                        <i class="fa-solid fa-volume-high"></i>
-                        Enable Audio Alert
+                    <div>
+                        <h4>Voice Alerts</h4>
+                        <p id="audio-status">
+                            Audio System Ready
+                        </p>
+                    </div>
+
+                    <button id="audio-toggle-btn"
+                            class="primary-btn audio-toggle-btn">
+
+                        <i class="fa-solid fa-volume-xmark"></i>
+                        Enable Alerts
+
                     </button>
 
-                    <p id="audio-message" style="margin-top:12px;">
-                        Audio alerts are disabled.
-                    </p>
-
                 </div>
+
+                <p id="audio-message" class="audio-message">
+                    Audio alerts are disabled.
+                </p>
 
             </div>
 
         </section>
 
-                <!-- DETECTION HISTORY -->
 
-        <section class="info-card" style="margin-top:30px;">
+        <!-- ================= DETECTION HISTORY ================= -->
 
-            <h3>
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                Recent Detection History
-            </h3>
+        <section class="info-card history-section">
 
-            <div style="overflow-x:auto; margin-top:20px;">
+            <div class="history-heading">
 
-                <table style="width:100%; text-align:left; border-collapse:collapse;">
+                <div class="info-card-heading">
+
+                    <div class="info-heading-icon blue">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <div>
+                        <h3>Recent Detection History</h3>
+                        <p>Your latest image and video analyses</p>
+                    </div>
+
+                </div>
+
+                <button class="refresh-btn"
+                        id="refresh-dashboard-btn">
+
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
 
                     <thead>
                         <tr>
-                            <th>Type</th>
-                            <th>Filename</th>
-                            <th>Potholes</th>
-                            <th>Date & Time</th>
+                            <th>TYPE</th>
+                            <th>FILENAME</th>
+                            <th>POTHOLES</th>
+                            <th>DATE & TIME</th>
                         </tr>
                     </thead>
 
                     <tbody id="history-table">
+
                         <tr>
                             <td colspan="4">Loading history...</td>
                         </tr>
+
                     </tbody>
 
                 </table>
@@ -463,25 +696,40 @@
 
         </section>
 
-        <!-- LIVE CAMERA SESSION HISTORY -->
 
-        <section class="history-section" id="live-session-history-section">
+        <!-- ================= LIVE SESSION HISTORY ================= -->
 
-            <h2>
-                <i class="fa-solid fa-video"></i>
-                Live Camera Session History
-            </h2>
+        <section class="info-card history-section">
+
+            <div class="history-heading">
+
+                <div class="info-card-heading">
+
+                    <div class="info-heading-icon green">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+
+                    <div>
+                        <h3>Live Camera Sessions</h3>
+                        <p>Recent real-time detection activity</p>
+                    </div>
+
+                </div>
+
+            </div>
+
 
             <div class="table-container">
 
                 <table>
+
                     <thead>
                         <tr>
-                            <th>Session ID</th>
-                            <th>Potholes Detected</th>
-                            <th>Start Time</th>
-                            <th>End Time</th>
-                            <th>Duration</th>
+                            <th>SESSION ID</th>
+                            <th>POTHOLES DETECTED</th>
+                            <th>START TIME</th>
+                            <th>END TIME</th>
+                            <th>DURATION</th>
                         </tr>
                     </thead>
 
@@ -492,6 +740,7 @@
                         </tr>
 
                     </tbody>
+
                 </table>
 
             </div>
@@ -499,48 +748,104 @@
         </section>
 
 
-        <!-- SETTINGS SECTION -->
-        <section class="settings-section info-card" id="settings">
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="info-card settings-section"
+                 id="settings">
+
             <div class="settings-heading">
+
                 <div>
-                    <h2><i class="fa-solid fa-sliders"></i> Application Settings</h2>
-                    <p>Manage dashboard preferences and quick actions.</p>
+                    <span class="section-tag">PREFERENCES</span>
+                    <h2>Application Settings</h2>
+                    <p>Manage dashboard controls and quick actions.</p>
                 </div>
-                <span class="settings-chip">Local preferences</span>
+
+                <span class="settings-chip">
+                    Saved locally
+                </span>
+
             </div>
+
 
             <div class="settings-grid">
+
                 <div class="setting-item">
+
                     <div class="setting-copy">
-                        <h3><i class="fa-solid fa-volume-high"></i> Voice alerts</h3>
-                        <p>Enable or disable spoken warnings during live detection.</p>
+
+                        <div class="setting-icon purple">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+
+                        <div>
+                            <h3>Voice Alerts</h3>
+                            <p>Spoken warnings during live detection.</p>
+                        </div>
+
                     </div>
-                    <button type="button" class="primary-btn" id="settings-audio-toggle">
-                        Toggle audio alerts
-                    </button>
-                </div>
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="settings-audio-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+
+                     </div>
+
+
                 <div class="setting-item">
+
                     <div class="setting-copy">
-                        <h3><i class="fa-solid fa-arrows-rotate"></i> Refresh dashboard data</h3>
-                        <p>Reload statistics and both detection history tables.</p>
+
+                        <div class="setting-icon blue">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+
+                        <div>
+                            <h3>Refresh Dashboard Data</h3>
+                            <p>Reload statistics and history tables.</p>
+                        </div>
+
                     </div>
-                    <button type="button" class="primary-btn" id="refresh-dashboard-btn">
-                        <i class="fa-solid fa-rotate"></i> Refresh data
+
+                    <button type="button"
+                            class="primary-btn"
+                            id="settings-refresh-btn"
+                            onclick="document.getElementById('refresh-dashboard-btn').click()">
+
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh Data
+
                     </button>
+
                 </div>
+
             </div>
+
         </section>
 
+
+        <!-- ================= FOOTER ================= -->
+
         <footer>
+
             <p>
-                © 2026 Smart Pothole Detection System.
-                Powered by Artificial Intelligence.
+                © 2026 RoadAI.
+                Powered by rohit4500-coder
             </p>
+
+            <span>
+                Intelligent Road Safety System
+            </span>
+
         </footer>
 
     </main>
 
 </div>
+
+
+<!-- JAVASCRIPT -->
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
